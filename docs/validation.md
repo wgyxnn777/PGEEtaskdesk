@@ -8,6 +8,6 @@
 - `monthly-study-review` 已通过 skill 格式校验；公开参数模板没有个人目标日期、院校或成绩。
 - 发布文件检查通过，排除真实记录、备份、课程、私有适配文件、依赖目录和构建产物。
 
-GitHub Actions 已配置 Python、浏览器检查及 macOS 原生构建；尚未推送，因此这里不代表 GitHub 上的 CI 运行结果。真实第三方 API 的接入、认证、超时和返回格式由使用者在自己的适配器中实现。
+GitHub Actions 已配置 Python、浏览器检查及 macOS 原生构建；实时结果见[仓库 Actions 页面](https://github.com/wgyxnn777/PGEEtaskdesk/actions)。本页记录本地验证，不替代远端 CI 结果。真实第三方 API 的接入、认证、超时和返回格式由使用者在自己的适配器中实现。
 
 README 的截图来自演示数据，接口截图来自测试适配器，不表示仓库内置了某个模型或生成协议。
