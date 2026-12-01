@@ -1,0 +1,16 @@
+:root {
+  --timer-lap-0: #b09ae4;
+  --timer-lap-1: #7eaee5;
+  --timer-lap-2: #6bc3b7;
+  --timer-lap-3: #dfb46c;
+  --timer-lap-4: #dc94b5;
+  --timer-lap-5: #a4c87e;
+}
+html.light, body.light {
+  --timer-lap-0: #8564b7;
+  --timer-lap-1: #427cb9;
+  --timer-lap-2: #278b80;
+  --timer-lap-3: #b17c2f;
+  --timer-lap-4: #b45b83;
+  --timer-lap-5: #648d3d;
+}

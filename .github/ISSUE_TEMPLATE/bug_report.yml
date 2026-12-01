@@ -1,0 +1,40 @@
+name: 问题反馈
+description: 报告可复现的运行或界面问题
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请用演示数据复现，不要上传个人记录、备份、凭据或包含个人路径的完整日志。安全漏洞请先阅读 SECURITY.md。
+  - type: input
+    id: version
+    attributes:
+      label: 版本或提交
+      placeholder: 提交 ID 或下载日期
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 运行环境
+      description: 操作系统版本、Python 版本、浏览器版本；原生模式请注明。
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+      description: 从启动应用开始，写出能够重复触发问题的最少步骤。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期与实际表现
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 截图或错误信息
+      description: 可选；请先移除私人内容。

@@ -1,0 +1,5 @@
+{
+  "id": "custom-study-plan-v1",
+  "description": "默认不导入每日目标。可按 YYYY-MM-DD 日期填写 days，再修改 id 以应用新的计划。",
+  "days": {}
+}

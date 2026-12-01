@@ -1,0 +1,15 @@
+/* Floating capsule: opaque matte paper and soft relief, within the native 248×84/176 frame. */
+body[data-material="paper"]{--surface:#292c2f;--fg:#e9ebe6;--muted:#aab4ad;--border:rgba(196,205,195,.16);--track:#1e2326;--acc:#799c87;--button:#292c2f;--danger:#e5b4ac;--float-shade:rgba(10,12,14,.40);--float-light:rgba(76,81,85,.29);font-family:"SF Pro Rounded","Avenir Next","PingFang SC",sans-serif}
+body.light[data-material="paper"]{--surface:#e8e6e0;--fg:#343b36;--muted:#5b675c;--border:rgba(91,101,86,.17);--track:#d7d6ce;--acc:#56765f;--button:#e8e6e0;--danger:#9e5147;--float-shade:rgba(153,147,135,.28);--float-light:rgba(255,255,253,.53)}
+body[data-material="paper"] .wrap,body[data-material="paper"] .btns{background:var(--surface);border-color:var(--border);box-shadow:1px 2px 3px var(--float-shade),-1px -1px 3px var(--float-light);-webkit-backdrop-filter:none;backdrop-filter:none}
+body[data-material="paper"] .ring{border-radius:50%;background:var(--surface);box-shadow:inset 2px 2px 4px var(--float-shade),inset -1px -1px 3px var(--float-light)}
+body[data-material="paper"] .ring .bg{stroke:var(--track)}
+body[data-material="paper"] .ring .fg,body[data-material="paper"] .ring.break .fg{stroke:var(--acc)}
+body[data-material="paper"] .time{font-family:inherit;font-size:22px;font-weight:600;letter-spacing:.2px}
+body[data-material="paper"] .subj{font-weight:500}
+body[data-material="paper"] button{font-family:inherit}
+body[data-material="paper"] .btn,body[data-material="paper"] .b,body[data-material="paper"] .close{background:var(--button);border-color:var(--border);box-shadow:1px 2px 3px var(--float-shade),-1px -1px 3px var(--float-light)}
+body[data-material="paper"] .btn:hover,body[data-material="paper"] .b:hover,body[data-material="paper"] .close:hover{filter:none;background:var(--track)}
+body[data-material="paper"] .btn:active,body[data-material="paper"] .b:active{opacity:1;box-shadow:inset 1px 2px 3px var(--float-shade)}
+body[data-material="paper"] .close{background:transparent;border:0;color:var(--muted);box-shadow:none}
+body[data-material="paper"] .b{border-radius:8px}

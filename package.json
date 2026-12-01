@@ -1,0 +1,10 @@
+{
+  "name": "pgee-taskdesk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local study dashboard for postgraduate entrance exam preparation",
+  "license": "MIT",
+  "engines": {"node": ">=20"},
+  "scripts": {"test": "node tools/test_public.cjs && node tools/test_timer_http.cjs && node tools/test_planning_browser.cjs"},
+  "devDependencies": {"playwright": "1.62.1"}
+}

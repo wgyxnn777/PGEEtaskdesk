@@ -1,0 +1,29 @@
+# 公共参数模板：保持空白。需保存个人配置时，复制到仓库外或已忽略的 data 目录。
+# null 表示未提供，不能按零或“尚未开始”解释。日期加引号以保留原始精度。
+schema_version: "1.0"
+timezone: "Asia/Shanghai" # 通用默认；工作副本可改为实际时区。
+exam_track: null # 可选的考试类型；不参加考试时保持 null。
+subjects: [] # 用户本次选择的科目，不预置科目组合。
+goals:
+  exam_target: null # 可选目标月份或日期，不代表已核实的官方安排。
+  exam_target_precision: null # 填写目标时再注明 month 或 day。
+  first_round_target: null # 可选的一轮截止日。
+  first_round_scope: null # 一轮的科目、章节与能力范围。
+  first_round_acceptance: null # 各科完成定义，如理解、独立练习、复测要求。
+  score_target_total: null # 只在用户确认后填写。
+  score_target_by_subject: null
+  target_school_program: null
+current_phase: null
+materials_by_subject: null # 教材／课程版本、当前章节；未提供时不补写。
+monthly_context:
+  review_month: null # YYYY-MM；每次调用从当前任务确定。
+  data_cutoff: null # YYYY-MM-DD；不能默认记录完整覆盖至当天。
+  next_month_constraints: [] # 日期／时段限制及是否已扣入可用容量。
+  feasible_study_hours_next_month: null # 可持续的学习时间，注明是否已扣除缓冲。
+  buffer_ratio: null # 未提供时仅提出建议，不能当作既定事实。
+comparison:
+  metric_version: "1.0"
+  active_day_threshold_minutes: null # 缺失时只报告有正向时长的学习日。
+  comparable_baseline_month: null
+profile_updated_at: null
+change_log: [] # 字段、旧值、新值、生效日、原因与用户来源。

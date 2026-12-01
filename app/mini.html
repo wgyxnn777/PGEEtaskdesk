@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--surface:#1c1c1e;--fg:#f5f5f7;--muted:#98989d;--border:#38383a;--track:#39393c;--acc:#b6a3ed;--button:#2c2c2e;--danger:#ff9ca8}
+body.light{--surface:#fff;--fg:#1d1d1f;--muted:#6e6e73;--border:#d1d1d6;--track:#e5e5ea;--acc:#7055b5;--button:#f2f2f7;--danger:#bc344b}
+html,body{width:248px;height:176px;overflow:hidden;background:transparent}
+body{font-family:-apple-system,"PingFang SC",sans-serif;-webkit-font-smoothing:antialiased;user-select:none;padding:4px}
+.wrap{position:relative;width:240px;height:76px;border-radius:38px;background:var(--surface);border:.5px solid var(--border);display:flex;align-items:center;gap:8px;padding:0 12px;cursor:pointer}
+.ring{width:52px;height:52px;flex:none;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.ring .bg{stroke:var(--track);stroke-width:4;fill:none}
+.ring .fg{stroke:var(--acc);stroke-width:4;fill:none;stroke-linecap:round;stroke-dasharray:87.96;transition:stroke-dashoffset .3s,stroke .3s}
+.ring.break .fg{stroke:#34a879}.ring.paused .fg{opacity:.5}
+.ring.count-up.paused .fg{opacity:1}
+.lap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--muted)}
+.float-actions{display:flex;align-items:center;gap:4px;flex:none}
+.txt{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.time{font-size:22px;font-weight:650;color:var(--fg);font-variant-numeric:tabular-nums;line-height:1}
+.sub{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.subj{color:var(--acc);font-weight:600}.phase{color:var(--muted)}
+.btn{width:32px;height:32px;border-radius:50%;background:var(--button);display:flex;align-items:center;justify-content:center;color:var(--acc);cursor:pointer;flex:none;border:.5px solid var(--border)}
+.btn:hover,.b:hover{filter:brightness(1.12)}.btn:active,.b:active{opacity:.65}
+.btn svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.close{width:24px;height:24px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:8px;border:0;background:transparent;color:var(--muted);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .12s,background .12s}
+.close svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.close:hover{background:var(--track);color:var(--fg)}
+.wrap:hover .close,body.native-hover .close,.close:focus-visible{opacity:1;pointer-events:auto}
+.btns{margin-top:8px;width:240px;padding:9px;border-radius:18px;background:var(--surface);border:.5px solid var(--border);display:none;grid-template-columns:1fr 1fr;gap:7px}
+body.wrap-open .btns{display:grid}
+.b{height:27px;border-radius:8px;font-family:inherit;font-size:11px;font-weight:550;display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;background:var(--button);color:var(--fg);border:.5px solid var(--border)}
+.b.acc{color:var(--acc)}.b.danger{color:var(--danger)}
+.b svg{width:13px;height:13px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sync-status{font-size:9px;line-height:1.2;color:var(--muted)}.sync-status:empty{display:none}button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.b[hidden]{display:none}.btns.count-up #bEarly{grid-column:1/-1}body[data-material] .time.long-time{font-size:17px}
+</style>
+<link rel="stylesheet" href="/assets/float-paper.css">
+<link rel="stylesheet" href="/assets/timer-ring.css">
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <div class="ring" id="ring">
+    <svg viewBox="0 0 30 30"><circle class="bg" cx="15" cy="15" r="14"/><circle class="fg" id="fg" cx="15" cy="15" r="14"/></svg>
+    <span class="lap" id="lap"></span>
+  </div>
+  <div class="txt">
+    <span class="time" id="time">25:00</span>
+    <span class="sub"><span class="subj" id="subj"></span><span class="phase" id="phase">空闲</span></span><span class="sync-status" id="syncStatus" role="status" aria-live="polite"></span>
+  </div>
+  <div class="float-actions">
+    <button class="btn" id="btn" title="开始 / 暂停 / 继续" aria-label="开始、暂停或继续"></button>
+    <button class="close" id="closeFloat" title="隐藏悬浮计时器，可在番茄钟页重新开启" aria-label="隐藏悬浮计时器"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button>
+  </div>
+</div>
+<div class="btns" id="btns">
+  <button class="b acc" data-cmd="add5">
+    <svg viewBox="0 0 24 24"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>延长 5 分
+  </button>
+  <button class="b acc" data-cmd="sub5">
+    <svg viewBox="0 0 24 24"><line x1="5" x2="19" y1="12" y2="12"/></svg>缩短 5 分
+  </button>
+  <button class="b danger" id="bEarly" data-cmd="early">提前结束</button>
+  <button class="b" data-cmd="stop">
+    <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>停止
+  </button>
+</div>
+<script src="/assets/timer-ring.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const RING_CIRC=2*Math.PI*14;
+const pad=n=>String(n).padStart(2,'0');
+const ICS={
+  pause:'<svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>',
+  play: '<svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>',
+};
+// 通知原生窗口展开/收起（改变 NSPanel 高度），失败静默（浏览器直开时无 bridge）
+function nativeFloat(action){
+  try{ window.webkit.messageHandlers.floatBridge.postMessage(action); }catch(e){}
+}
+// 点暂停按钮
+const nativeLinked=!!window.webkit?.messageHandlers?.floatBridge;
+let latestState=null,commandPending=null,commandTimeout,errorText='',errorUntil=0;
+function commandMessage(text){errorText=text;errorUntil=Date.now()+6000;$('syncStatus').textContent=text}
+function commandControls(){
+  const disabled=!!commandPending||(nativeLinked&&(!latestState||!latestState.ready||!latestState.writable));
+  $('btn').disabled=disabled;document.querySelectorAll('[data-cmd]').forEach(b=>b.disabled=disabled);
+  $('syncStatus').textContent=commandPending?'正在同步…':(nativeLinked&&latestState&&!latestState.writable?'保存异常，请查看主窗口':(Date.now()<errorUntil?errorText:''));
+}
+window.__taskdeskCommandResult=function(result){
+  if(!commandPending||(result.id&&result.id!==commandPending))return;
+  clearTimeout(commandTimeout);commandPending=null;
+  if(!result.ok)commandMessage(result.error||'操作失败，请重试');
+  commandControls();
+};
+async function sendCommand(cmd){
+  if(commandPending)return;
+  if(nativeLinked&&(!latestState?.ready||!latestState.writable)){commandMessage('请先在主窗口处理保存异常');return;}
+  const requestId=crypto.randomUUID();commandPending=requestId;commandControls();
+  commandTimeout=setTimeout(()=>window.__taskdeskCommandResult({id:requestId,ok:false,error:'主窗口未响应，请查看主窗口'}),6000);
+  if(nativeLinked){
+    try{window.webkit.messageHandlers.floatBridge.postMessage({action:'command',cmd,requestId})}catch{window.__taskdeskCommandResult({id:requestId,ok:false})}
+    return;
+  }
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),4000);
+  try{
+    const r=await fetch('/api/timer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cmd}),signal:controller.signal});
+    window.__taskdeskCommandResult({id:requestId,ok:r.ok});
+  }catch(e){window.__taskdeskCommandResult({id:requestId,ok:false,error:'操作失败，请重试'})}finally{clearTimeout(timeout)}
+}
+function doPause(){sendCommand('pause')}
+async function hideFloat(){
+  try{
+    const r=await fetch('/api/float',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({enabled:false})});
+    if(!r.ok)throw new Error();
+    nativeFloat('hide');
+  }catch(e){commandMessage('隐藏失败，请重试')}
+}
+// 点胶囊空白：展开/收起按钮面板 + 激活主窗口
+function doToggle(){
+  const opened=document.body.classList.toggle("wrap-open");
+  nativeFloat(opened?"expand":"collapse");
+}
+// 原生 DragHandleView 点击转发入口：hx,hy 为胶囊内 HTML 坐标（含 body padding 4）
+window.__miniClick=function(hx,hy){
+  const el=document.elementFromPoint(hx,hy);
+  if(el && el.closest("#closeFloat")) hideFloat();
+  else if(el && el.closest("#btn")) doPause();
+  else doToggle();
+};
+// 浏览器直接打开时（无原生层）仍可点击
+$("wrap").addEventListener("click",e=>{
+  if(e.target.closest("#closeFloat")){hideFloat();return}
+  if(e.target.closest("#btn")){ doPause(); return; }
+  doToggle();
+});
+document.querySelectorAll("[data-cmd]").forEach(b=>{
+  b.onclick=ev=>{
+    ev.stopPropagation();
+    const cmd=b.dataset.cmd;
+    if(!cmd)return;
+    sendCommand(cmd);
+    b.style.transform="scale(.92)";setTimeout(()=>b.style.transform="",100);
+  };
+});
+// Native snapshots come from the same timer rendered in the main window.
+window.__receiveTimerState=function(state){latestState=state;renderSnapshot({settings:{theme:state.theme,timerMode:state.timerMode,material:state.material,focus:state.focus,timer:state.timer}});commandControls()};
+function renderSnapshot(d){
+    const theme=d.settings?.theme||"dark";
+    document.body.dataset.material=d.settings?.material==='paper'?'paper':'glass';
+    document.body.classList.toggle("light",theme==="light");
+    const t=d.settings?.timer;
+    const up=t?.mode==='focus'&&t.countUp===true,idleUp=d.settings?.timerMode==='countup';
+    const foreground=$("fg"),background=document.querySelector('.ring .bg');
+    foreground.style.stroke='';foreground.style.visibility='';background.style.stroke='';
+    $("lap").textContent='';$("ring").removeAttribute('title');
+    const countUpControls=up||((!t||t.mode==='idle')&&idleUp);
+    $("ring").classList.toggle('count-up',countUpControls);
+    document.querySelectorAll('[data-cmd]').forEach(b=>b.hidden=countUpControls&&b.dataset.cmd!=='early');$('btns').classList.toggle('count-up',countUpControls);
+    if(!t||t.mode==="idle"||(!up&&!t.running&&(!t.remain||t.remain<=0))){
+      $("wrap").classList.add("idle");$("wrap").classList.remove("ended");
+      $("ring").classList.remove("break","paused");
+      const idleSeconds=idleUp?0:Math.ceil((t?.remain??((d.settings?.focus||25)*60000))/1000);
+      $("time").textContent=pad(Math.floor(idleSeconds/60))+":"+pad(idleSeconds%60);
+      $("subj").textContent="";$("phase").textContent=idleUp?"正计时 · 待开始":"空闲";
+      $("fg").classList.remove("paused");$("fg").style.strokeDashoffset=RING_CIRC;
+      if(idleUp)TaskdeskTimerRing.render(0,foreground,background,RING_CIRC);
+      $("btn").innerHTML=ICS.play;$("btn").classList.remove("paused");
+      $("bEarly").textContent="提前结束";
+    }else{
+      $("wrap").classList.remove("idle");
+      const isBreak=t.mode==="break";
+      $("ring").classList.toggle("break",isBreak);
+      $("ring").classList.toggle("paused",!t.running);
+      let remainMs;
+      if(up){remainMs=(t.elapsedMs||0)+(t.running?Math.max(0,Date.now()-(t.segmentStart||t.startedAt)):0)}else if(t.running){
+        remainMs=Math.max(0,t.end-Date.now());
+      }else{
+        // 暂停态：优先用 remain 字段（冻结值）；fallback end-now
+        remainMs=Math.max(0,t.remain??(t.end-Date.now()));
+      }
+      const remainSec=up?Math.floor(remainMs/1000):Math.ceil(remainMs/1000);
+      const totalMs=t.durationMs||(isBreak?(t.brk||5):(t.focus||25))*60000;
+      const doneMs=Math.max(0,totalMs-remainMs);
+      if(up){
+        const lap=TaskdeskTimerRing.render(remainMs,foreground,background,RING_CIRC);
+        $("lap").textContent='第'+lap+'圈';
+        $("ring").title='第'+lap+'圈 · 每圈60分钟';
+      }else $("fg").style.strokeDashoffset=RING_CIRC*(1-Math.max(0,Math.min(1,doneMs/totalMs)));
+      // pause 态 fg 颜色不变灰（移除.paused 加在 ring 上而非 fg，这里 fg class 已去掉.paused）
+      $("fg").classList.toggle("paused",false);
+      const m=Math.floor(remainSec/60),s=remainSec%60;
+      $("time").textContent=up&&remainSec>=3600?pad(Math.floor(remainSec/3600))+":"+pad(m%60)+":"+pad(s):pad(m)+":"+pad(s);
+      const subj=t.subj||"";
+      if(isBreak){
+        $("subj").textContent="";
+        $("phase").textContent=t.running?"休息中":"休息暂停";
+      }else{
+        $("subj").textContent=subj;
+        $("phase").textContent=(subj?"·":"")+(t.running?(up?"正计时":"专注"):"已暂停");
+      }
+      $("btn").innerHTML=t.running?ICS.pause:ICS.play;
+      $("btn").classList.toggle("paused",!t.running);
+      $("bEarly").textContent=up?"结束并保存":isBreak?"跳过休息":"提前结束";
+      if(!t.running||remainSec>10)$("wrap").classList.remove("ended");
+    }
+    if(countUpControls)$("bEarly").textContent="结束并保存";
+    $("time").classList.toggle("long-time",$("time").textContent.length>5);
+}
+async function poll(){
+  if(nativeLinked){nativeFloat('ready');commandControls();setTimeout(poll,1000);return;}
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),4000);
+  try{
+    const r=await fetch('/load',{cache:'no-store',signal:controller.signal});
+    if(r.ok){const d=await r.json();latestState={...d,ready:true,writable:true};renderSnapshot(d)}else commandMessage('连接失败，请查看主窗口');
+  }catch(e){commandMessage('连接中，请稍候')}finally{clearTimeout(timeout)}
+  setTimeout(poll,1000);
+}
+setInterval(()=>{
+  if(latestState){
+    renderSnapshot(nativeLinked?{settings:{theme:latestState.theme,timerMode:latestState.timerMode,material:latestState.material,focus:latestState.focus,timer:latestState.timer}}:latestState);
+    commandControls();
+  }
+},250);
+poll();
+</script>
+</body>
+</html>

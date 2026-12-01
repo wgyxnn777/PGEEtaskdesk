@@ -1,0 +1,23 @@
+name: 功能建议
+description: 描述学习场景与希望改进的流程
+title: "[Feature] "
+body:
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 使用场景
+      description: 目前在什么具体操作中遇到了困难？
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: 希望实现的行为
+      description: 用一个具体例子描述理想操作与结果。
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 现有处理方式
+      description: 可选；目前如何完成这件事？

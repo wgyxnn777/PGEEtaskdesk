@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "quotes": [
+    {
+      "id": "note-1",
+      "text": "把今天的一小步做清楚，也给明天留一条接续线索。",
+      "author": "考研任务台",
+      "work": "原创学习提示",
+      "sourceUrl": "",
+      "original": true
+    },
+    {
+      "id": "note-2",
+      "text": "练习后记下卡点，下次从理解开始。",
+      "author": "考研任务台",
+      "work": "原创学习提示",
+      "sourceUrl": "",
+      "original": true
+    },
+    {
+      "id": "note-3",
+      "text": "独立做一道题，再回看自己的推理过程。",
+      "author": "考研任务台",
+      "work": "原创学习提示",
+      "sourceUrl": "",
+      "original": true
+    },
+    {
+      "id": "note-4",
+      "text": "按自己的节奏积累，把休息也留在计划里。",
+      "author": "考研任务台",
+      "work": "原创学习提示",
+      "sourceUrl": "",
+      "original": true
+    },
+    {
+      "id": "note-5",
+      "text": "学完一节后，试着不看笔记讲出它的核心。",
+      "author": "考研任务台",
+      "work": "原创学习提示",
+      "sourceUrl": "",
+      "original": true
+    }
+  ]
+}

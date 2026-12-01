@@ -1,0 +1,3 @@
+/* Shared semantic colors for all learning visualizations. Material themes override the same tokens. */
+:root{--subject-c:var(--c-c);--subject-english:var(--c-e);--subject-math:var(--c-m);--subject-ds:var(--c-4);--subject-co:#f472b6;--subject-os:#22d3ee;--subject-net:#fb923c;--subject-politics:var(--c-o);--subject-other:#64748b}
+.study-ring .vocab-fill{stroke:var(--subject-english)}

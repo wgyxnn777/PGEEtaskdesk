@@ -1,0 +1,32 @@
+# Personal records and local materials
+/data/
+/backups/
+/materials/
+/practice/
+/config/layout.local.json
+/.env
+/.env.*
+!/.env.example
+*.log
+*.zip
+*.tar.gz
+
+# Build products and local tooling
+*.app/
+*.dSYM/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+/dist/
+/build/
+/test-results/
+/playwright-report/
+/docs/verification/
+.DS_Store
+.vscode/
+.idea/
+
+# User-owned API adapter, including any local credentials
+/config/planning_adapter.py
