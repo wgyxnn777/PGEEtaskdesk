@@ -108,6 +108,13 @@ async function check(label,action){await action();console.log('PASS',label);}
       assert.equal(await page.evaluate('document.documentElement.classList.contains("light")'),true);
       const destination=path.resolve(process.env.TASKDESK_SCREENSHOT);fs.mkdirSync(path.dirname(destination),{recursive:true});
       await page.screenshot({path:destination,fullPage:true});
+      if(process.env.TASKDESK_THEME_PREVIEWS){
+        const directory=path.resolve(process.env.TASKDESK_THEME_PREVIEWS);fs.mkdirSync(directory,{recursive:true});
+        await page.screenshot({path:path.join(directory,'light.png')});
+        await page.locator('#btnTheme').click();await page.evaluate('_saveChain');
+        await page.evaluate('window.scrollTo(0,0)');await page.waitForTimeout(300);
+        await page.screenshot({path:path.join(directory,'dark.png')});
+      }
     }
     assert.deepEqual(errors,[]);await context.close();
   }finally{

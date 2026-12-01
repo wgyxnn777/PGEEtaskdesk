@@ -531,6 +531,8 @@ function applyTheme(){
   if($("materialStyle"))$("materialStyle").value=material;
   const btn=$("btnTheme");
   if(btn){
+    btn.setAttribute('aria-label',light?'切换到深色模式':'切换到浅色模式');
+    btn.title=light?'切换到深色模式':'切换到浅色模式';
     btn.querySelector(".txt").textContent=light?"夜间模式":"日间模式";
     const old=btn.querySelector(".theme-ic");
     if(old)old.remove();
